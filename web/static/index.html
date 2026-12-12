@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>红外 PCM 同传接收调试</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>红外同传耳机 · 接收模块逐拍调试</h1>
+  <p class="hint">
+    每帧两个 8 位无符号 PCM 样点，高位在前，帧尾补 00；位 <em>a</em> 编成码对
+    (<em>a</em>⊕<em>b</em>⊕<em>c</em>, <em>a</em>⊕<em>c</em>)。
+    在下方输入原始样值，并点选要翻转的码位（从 1 起算）。
+    下表的样值与补音标志由接收模块仿真逐拍给出。
+  </p>
+</header>
+
+<main>
+<section class="panel">
+  <div class="toolbar">
+    <button id="add-frame">增加一帧</button>
+    <button id="run" class="primary">运行仿真</button>
+    <span id="status" class="status"></span>
+  </div>
+  <div id="frames"></div>
+
+  <details class="legend">
+    <summary>码位编号说明</summary>
+    <p>每帧 36 位：1–8 为第一样点 (高位在前)，9–16 为第二样点，17–18 为帧尾 00。
+       每拍发送第 2t+1、2t+2 位，共 18 拍。</p>
+  </details>
+</section>
+
+<section class="panel">
+  <h2>接收结果</h2>
+  <div id="summary" class="summary"></div>
+  <table id="beats">
+    <thead>
+      <tr><th>播放序</th><th>样点值</th><th>补音</th><th>来源</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>逐帧解码</h2>
+  <div id="detail"></div>
+</section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
